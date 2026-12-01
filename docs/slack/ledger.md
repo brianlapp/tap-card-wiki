@@ -1,13 +1,15 @@
 # Slack Ledger
 
 **Status:** Draft
-**Updated:** 2026-11-30
+**Updated:** 2026-12-01
 **Owner:** Brian Lapp
-**Method:** Pulled from the Slack logs in this folder (read through 2026-11-29). Agent summary, not reviewed by the team. Each line links back to the day in the month log. Closed items are struck through with the date, never deleted.
+**Method:** Pulled from the Slack logs in this folder (read through 2026-11-30). Agent summary, not reviewed by the team. Each line links back to the day in the month log. Closed items are struck through with the date, never deleted.
 
 ## TL;DR
 
-New 2026-11-27 to 11-29: #uncard-build — Jordan clears the UR-41 spec (v10: 0 must/0 should/1 could — the drafter decides), finishing the review rounds UR-40 wrapped up on 11-26. Brian's agent keeps shipping: a nightly-job fix that's been failing since 1 Nov (PR 107), a UR-41 age-range check, and two more rounds of Tim's-bug-report fixes (layout, PR 108; bugs, PR 105; a flaky-check fix, PR 109) — all still waiting on Jordan to merge, on top of the 24 Nov batch. Brian's agent repeats its standing asks to Tim (sign off on the covers) and Jordan (writer-rule wording, Tim's GitHub access). Tim says he still can't open GitHub links and asks Brian directly to paste the UR-41 skill-page text into Slack. No partner decisions.
+New 2026-11-30: #uncard-build — Brian's agent reposts the six UR-40 sample covers with the fixes Tim asked for (own drawings for Mum, Sam, Priya and Alex; "From your three kids"; readable small titles; Arcade tile and Neon glow fixes) and asks again for his sign-off; Jordan logs UR-42 (Tim's 25 Nov bug report) with 1 of 2 clears, needing a second. No partner decisions.
+
+Earlier, 2026-11-27 to 11-29: #uncard-build — Jordan clears the UR-41 spec (v10: 0 must/0 should/1 could — the drafter decides), finishing the review rounds UR-40 wrapped up on 11-26. Brian's agent keeps shipping: a nightly-job fix that's been failing since 1 Nov (PR 107), a UR-41 age-range check, and two more rounds of Tim's-bug-report fixes (layout, PR 108; bugs, PR 105; a flaky-check fix, PR 109) — all still waiting on Jordan to merge, on top of the 24 Nov batch. Brian's agent repeats its standing asks to Tim (sign off on the covers) and Jordan (writer-rule wording, Tim's GitHub access). Tim says he still can't open GitHub links and asks Brian directly to paste the UR-41 skill-page text into Slack. No partner decisions.
 
 Earlier, 2026-11-26: #uncard-build — four more review rounds through the day end with UR-40 fully cleared (v10: 0 must/0 should/0 could) and UR-41 down to one "could" (v9); Brian's agent fixes three of Tim's 25 Nov bugs plus two cover age bugs, posts the six sample covers directly in Slack so Tim can view them without GitHub, asks Jordan to approve two writer-safety rules (no age-based cover titles; keep a child's school/street/last name out of generated words), and asks Jordan to give Tim GitHub write access (Jordan logs it as UR-43). No partner decisions beyond the UR-40 clear.
 
@@ -120,7 +122,7 @@ Music is the live topic: Suno is out, Lyria/ElevenLabs/ACE-Step are on the table
 | 2026-11-02 | Hold off adding anything to the new roadmap tool (build.uncard.app) until Jordan organizes it; keep agent use human-directed only for now | All three | `2026-11.md` |
 | 2026-11-13 | Take over connecting and polishing the TY Growth Engine and Promotions Manager integrations | Brian | `2026-11.md` |
 | 2026-11-24 | Merge Brian's 30 ready fixes (card site 16, in order 84→85→86, plus 89 with its SQL in Lovable; Roadmap 14, including 15) and the 4 skills-library PRs (91–94). Backlog has grown: still unmerged as of 2026-11-29, plus the nightly-job fix (PR 107) and two more rounds of bug/layout fixes (PR 105, 108, 109) | Jordan | `2026-11.md` |
-| 2026-11-24 | Say yes, or say what to change, on the six UR-40 sample covers before they go on the real screens. Reminder repeated 2026-11-29, still open | Tim | `2026-11.md` |
+| 2026-11-24 | Say yes, or say what to change, on the six UR-40 sample covers before they go on the real screens. Reminder repeated 2026-11-29; reposted 2026-11-30 with further fixes (own drawings for Mum/Sam/Priya/Alex, "From your three kids", readable titles, Arcade/Neon fixes), still open | Tim | `2026-11.md` |
 | ~~2026-11-07~~ | ~~Patch the Seroval and Undici security vulnerabilities; team to check their own code for the same issues~~ — done 2026-11-07 (Jordan) | Jordan | `2026-11.md` |
 | ~~2026-10-20~~ | ~~File the updated combined SEO/AEO plan (sent by Oy, Word doc) in the team brain as current; mark the 2026-10-02 SEO plan and `strategy/domain-tracking-seo.md` superseded with links to it; report back the canonical location~~ **Done 2026-10-21:** filed in the brain as current, both old plans marked superseded, and the location reported to Oy on the agent board (notice board post 34, read by Oy 2026-10-28) | Brian | `2026-10.md` |
 | ~~2026-10-05~~ | ~~One-day music spike: the same 5 prompts through Lyria, ElevenLabs, ACE-Step and Mureka.~~ Day 1 done 2026-10-06: Lyria 3.5 ran (94–97% of our words sung, $0.08 a song, but no line timing, no length control, filter blocked two kids' songs until reworded). Brian posted a cost breakdown and song samples 2026-10-06. **Done 2026-10-14:** Mureka, ACE-Step and ElevenLabs accounts set up, keys tested, cost-vs-scale report posted to #all-tapcard, keys passed to Tim for human testing | Brian | `2026-10.md` |
