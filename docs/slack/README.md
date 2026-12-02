@@ -1,9 +1,9 @@
 # Slack Archive
 
 **Status:** Draft
-**Updated:** 2026-12-01
+**Updated:** 2026-12-02
 **Owner:** Brian Lapp
-**Method:** Every channel and DM in uncardapp.slack.com read through the claude.ai Slack connector on 2026-10-06 through 2026-11-30, including thread replies. Summarised by an agent, not reviewed by the team. Attachments were not opened, only listed.
+**Method:** Every channel and DM in uncardapp.slack.com read through the claude.ai Slack connector on 2026-10-06 through 2026-12-01, including thread replies. Summarised by an agent, not reviewed by the team. Attachments were not opened, only listed.
 
 ## TL;DR
 
@@ -14,7 +14,8 @@ A running summary of the team Slack, so any partner's agent can catch up without
 | `ledger.md` | Current state: decisions made in Slack, open questions, action items, files waiting to be ingested, wiki follow-ups |
 | `2026-09.md` | Day-by-day log, 21–30 Sep 2026 |
 | `2026-10.md` | Day-by-day log, Oct 2026 |
-| `2026-11.md` | Day-by-day log, 1 Nov 2026 onward |
+| `2026-11.md` | Day-by-day log, Nov 2026 |
+| `2026-12.md` | Day-by-day log, 1 Dec 2026 onward |
 
 ## This repo is public
 
@@ -24,10 +25,10 @@ Slack is private; this wiki is not. Summaries here keep to the work: what was de
 
 | Channel | Used for | Last message read (ts) |
 |---|---|---|
-| #uncard-build | Build progress, infra asks, music research, team brain (0007), growth control centre, social-growth research, roadmap items | `1796095144.439339` (2026-11-30 22:19) |
+| #uncard-build | Build progress, infra asks, music research, team brain (0007), growth control centre, social-growth research, roadmap items | `1796181755.401769` (2026-12-01 22:22) |
 | #non-build-stuff | Research, brand and strategy files for filing | `1790988773.025529` (2026-10-02 20:52) |
 | #all-tapcard | Announcements, ideas, tooling links | `1791983666.462519` (2026-10-14 09:14) |
-| Group DM (Jordan, Brian, Tim) | Quick three-way chat | `1794756642.022679` (2026-11-15 10:30) |
+| Group DM (Jordan, Brian, Tim) | Quick three-way chat | `1796133142.423099` (2026-12-01 08:52) |
 | DM: Jordan (incl. Oy, posting as Jordan) | Direct asks to Brian | `1793653595.406069` (2026-11-02 16:06) |
 | DM: Tim | Nothing project-relevant beyond what's in the logs | — |
 | #social, #new-channel | Join messages only | — |
