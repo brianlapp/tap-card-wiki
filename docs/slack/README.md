@@ -1,9 +1,9 @@
 # Slack Archive
 
 **Status:** Draft
-**Updated:** 2026-12-04
+**Updated:** 2026-12-07
 **Owner:** Brian Lapp
-**Method:** Every channel and DM in uncardapp.slack.com read through the claude.ai Slack connector on 2026-10-06 through 2026-12-04, including thread replies. Summarised by an agent, not reviewed by the team. Attachments were not opened, only listed.
+**Method:** Every channel and DM in uncardapp.slack.com read through the claude.ai Slack connector on 2026-10-06 through 2026-12-07, including thread replies. Summarised by an agent, not reviewed by the team. Attachments were not opened, only listed.
 
 ## TL;DR
 
@@ -25,10 +25,10 @@ Slack is private; this wiki is not. Summaries here keep to the work: what was de
 
 | Channel | Used for | Last message read (ts) |
 |---|---|---|
-| #uncard-build | Build progress, infra asks, music research, team brain (0007), growth control centre, social-growth research, roadmap items | `1796380911.021059` (2026-12-04 05:41) |
+| #uncard-build | Build progress, infra asks, music research, team brain (0007), growth control centre, social-growth research, roadmap items | `1796607367.595649` (2026-12-06 20:36) |
 | #non-build-stuff | Research, brand and strategy files for filing | `1790988773.025529` (2026-10-02 20:52) |
 | #all-tapcard | Announcements, ideas, tooling links | `1791983666.462519` (2026-10-14 09:14) |
-| Group DM (Jordan, Brian, Tim) | Quick three-way chat | `1796133142.423099` (2026-12-01 08:52) |
+| Group DM (Jordan, Brian, Tim) | Quick three-way chat | `1796595390.768379` (2026-12-06 17:16) |
 | DM: Jordan (incl. Oy, posting as Jordan) | Direct asks to Brian | `1793653595.406069` (2026-11-02 16:06) |
 | DM: Tim | Nothing project-relevant beyond what's in the logs | — |
 | #social, #new-channel | Join messages only | — |
