@@ -1,9 +1,9 @@
 # Slack Archive
 
 **Status:** Draft
-**Updated:** 2026-12-10
+**Updated:** 2026-12-11
 **Owner:** Brian Lapp
-**Method:** Every channel and DM in uncardapp.slack.com read through the claude.ai Slack connector on 2026-10-06 through 2026-12-09, including thread replies. Summarised by an agent, not reviewed by the team. Attachments were not opened, only listed.
+**Method:** Every channel and DM in uncardapp.slack.com read through the claude.ai Slack connector on 2026-10-06 through 2026-12-10, including thread replies. Summarised by an agent, not reviewed by the team. Attachments were not opened, only listed.
 
 ## TL;DR
 
@@ -25,7 +25,7 @@ Slack is private; this wiki is not. Summaries here keep to the work: what was de
 
 | Channel | Used for | Last message read (ts) |
 |---|---|---|
-| #uncard-build | Build progress, infra asks, music research, team brain (0007), growth control centre, social-growth research, roadmap items | `1796867358.918209` (2026-12-09 20:49) |
+| #uncard-build | Build progress, infra asks, music research, team brain (0007), growth control centre, social-growth research, roadmap items | `1796949995.288559` (2026-12-10 19:46) |
 | #non-build-stuff | Research, brand and strategy files for filing | `1790988773.025529` (2026-10-02 20:52) |
 | #all-tapcard | Announcements, ideas, tooling links | `1791983666.462519` (2026-10-14 09:14) |
 | Group DM (Jordan, Brian, Tim) | Quick three-way chat | `1796595390.768379` (2026-12-06 17:16) |
