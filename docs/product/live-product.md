@@ -1,25 +1,34 @@
 # The Live Product (MVP)
 
 **Status:** Draft — snapshot of a moving target
-**Updated:** 2026-11-23
+**Updated:** 2026-12-14
 **Owner:** Brian Lapp
-**Method:** 2026-11-23 refresh: TL;DR and "Changed since 2026-11-15" read at `origin/main` = **`327d4a47`** (22 Nov), 577 commits after `e4867c71`: `docs/README.md`, `db/applied.txt`, the Studio fix, new look, Build 6 and Build 7 specs and hand-backs, the Worker READMEs, merge messages and `gh pr list` (23 Nov). Live facts marked "the Roadmap, 22 Nov" come from the team's Roadmap. Not checked in a browser or against the live database. The how, with sources, is in `product/architecture.md`. 2026-11-15 refresh: read at `e4867c71` (11 Nov) and Jordan's hand-off card (UR-32, 12 Nov). 2026-11-06 refresh: read at `6e0997d6` (3 Nov) and the Phase 3b branch. 2026-10-21 refresh: read at `84977d9` (19 Oct), the Phase 3 completion folder and report. The rest of the page is the original snapshot, read at `ffd1adc` (2 Oct): the five phase reports in `docs/review-2026-09-30/build-reports/`, `db/README.md`, `roadmap.md`, Oy's round-2 prompt and `src/uncard/catalogue/support.ts`. **Build status changes daily — for anything current, read the product repo (start with its `docs/README.md`), not this page.**
+**Method:** 2026-12-14 refresh: TL;DR and "Changed since 2026-11-23" read at `origin/main` = **`10e9fec5`** (13 Dec), 411 commits after `327d4a47`: `docs/README.md`, `db/applied.txt`, `release/`, the route table, `gh pr list` (merged and open, 14 Dec), open pull request #184's record of live SQL, the Roadmap (UR-42, UR-62, UR-78) and Slack. The live site's release tag was read in a browser on 14 Dec; nothing else was checked live. The how, with sources, is in `product/architecture.md`. 2026-11-23 refresh: read at `327d4a47` (22 Nov). 2026-11-15 refresh: read at `e4867c71` (11 Nov) and Jordan's hand-off card (UR-32, 12 Nov). 2026-11-06 refresh: read at `6e0997d6` (3 Nov) and the Phase 3b branch. 2026-10-21 refresh: read at `84977d9` (19 Oct), the Phase 3 completion folder and report. The rest of the page is the original snapshot, read at `ffd1adc` (2 Oct): the five phase reports in `docs/review-2026-09-30/build-reports/`, `db/README.md`, `roadmap.md`, Oy's round-2 prompt and `src/uncard/catalogue/support.ts`. **Build status changes daily — for anything current, read the product repo (start with its `docs/README.md`), not this page.**
 
 ## TL;DR
 
-UNCARD is live at **uncard.app**, for the team only: nobody else can sign up (the Roadmap, 22 Nov). **Build 7 is published**, and Jordan publishes `327d4a47` (22 Nov) next. What is new on `main` since 11 Nov:
+UNCARD is live at **uncard.app**. **No invitation has gone out yet**: the "Ready to invite" card is still Building (the Roadmap, 14 Dec). The launch version was published by 11 Dec; on 14 Dec the site's release tag reads "unknown", so which later merges are live can't be read from the site. What is new on `main` since 22 Nov:
 
-- **Better cards from little input** (Brian's pull requests, on `main` since 19 Nov): start with Quick & Easy or The Full Experience; a progress bar that fills at six details; a card as long as what you gave (3 to 8 moments); Colour and Energy sliders that need no AI call.
-- **The Studio fix** (18 Nov): each uncard has its own lane, the same problem twice ends with a receipt, "Make it now" and "Update the uncard".
-- **The new look** on every screen a visitor or giver sees (19–20 Nov). The recipient's uncard keeps its own world.
-- **Build 6** (21 Nov): one age rule. Anyone 13 or older can do everything an adult can; under 13 is the only refusal. A child's uncard stays a child's. The first reply arrives by itself, nothing typed at the start is lost, and a line nobody can trace to the giver is left out.
-- **Build 7** (22 Nov): a finished card shows by itself, a stopped build says so, a second message waits its turn, Move up and Move down work, and Home, About and Pricing say a free-launch link stays open until you close it.
-- **Giving is free while we launch;** there are no payments. The Promotions Manager is built; it was off on 12 Nov, and its state today is unknown.
-- **The database:** every SQL file up to **0175** is live (`db/applied.txt`).
-- **The Workers** (the Roadmap, 22 Nov): the nightly job has run 22 times, and the last 7 nights ended "partial" (cause not read yet). The gifts Worker runs 2 Oct code, so cards open on uncard.app. There is no photo converter Worker.
-- **Use:** no uncard has been made on the live site since 18 Nov (the Roadmap, 22 Nov). Four accounts exist, all on the team (Build 7 spec, 21 Nov).
+- **The launch version** ("Ready to invite", 9 Dec): the Studio tells the true wait (3 to 5 minutes, then "Still writing"); words typed on Home survive sign-in; launch limits a giver can understand (all empty to start); Admin's Launch page with the cost of a given uncard; photos off for the first wave; Home and How it works promise only what works.
+- **Tim's desktop test** (1 to 11 Dec): a Back and Next you can see on a computer, a right arrow that always works, a fair catch game, side margins, the top bar in the example's colour, and his heading: "Not just a card. A whole little world."
+- **Learning and quality** (9 Dec): every build records its cost and what the giver did next; the live quality test (the five test orders, the Exam page) is built and waits for its first paid run.
+- **Card builds work again** (12 Dec): builds were refused from 18 Nov until a database fix went live; an hourly watch now mails the team when builds stop finishing.
+- **The phone redesign** (12–13 Dec): Stage plays an uncard on phones and inside the Studio, with a picture board and direct editing; writing stays above a phone's keyboard; edits apply while a card is being made. The writer is GPT-6.3 Astra and the Studio chat GPT-6.2 Sol.
+- **Email** (11 Dec): built for Customer.io (a "your uncard is live" mail, a receipt, "Send me news", two gentle nudges) and switched off until the keys are set. The account was approved on 13 Dec. hello@uncard.app forwards to the team.
+- **Giving is free while we launch;** there are no payments. The Promotions Manager is built and was off on 12 Nov.
+- **The database:** through 0181 in `main`'s record, and 0182 to 0186 and 0193 to 0206 recorded live by Jordan's agent (#184, open). 0187 to 0192 are not live.
+- **The Workers:** the gifts Worker still runs 1 Nov code, so cards open on uncard.app. There is no photo converter Worker.
 
-Open: 17 pull requests from Brian's side wait for review (mostly checks brought up to today's screens). Jordan's phone checks and Tim's word calls are listed in the Build 7 hand-back. How it all fits together: `product/architecture.md`.
+Open: 30 pull requests (Brian's 21 are ready and wait for merging: Better covers, the skills library, the last email pieces, friend passes and three check fixes). Nothing on the Roadmap has reached Delivered yet. How it all fits together: `product/architecture.md`.
+
+## Changed since 2026-11-23
+
+- **1 Dec**: Jordan's Claude merged #74 to #88 (checks brought up to today's screens, the privacy notice on both hosts, a returning visitor starts at moment 1) and #105 and #108 (Tim's desktop test: the plain bugs and the layout).
+- **8 Dec**: library security updates and size limits on the agents' doors (#110 to #121); a lost writer call stops its build; Tim's desktop test steps 2 to 4.
+- **9 Dec, the launch version** (UR-46), merged from one tested release candidate: everything in the first TL;DR line, plus the learning spine, the live quality test and the nightly rebuild fix.
+- **11 Dec**: Tim's Home words; the footer shows hello@uncard.app; the email stack (#154 to #158, off); the Studio stops repeating itself; the chat's own age buttons save. Jordan published the launch version by this morning (release tag `de416ec0`).
+- **12 Dec**: card builds sent again (0193, live) and the hourly build watch (0194, live); the Astra build's first stages (release evidence, gift recovery, weekly outcomes); the phone redesign stack (#189 to #194), with the writer on GPT-6.3 Astra.
+- **13 Dec**: phone writing stays visible and edits apply during a build (#195); the Studio chat on GPT-6.2 Sol (#196); two sections saved together (#197); UR-77 keeps each new card separate from the giver's others, with its new writer instructions and ending behind off settings (#198). Jordan made full uncards on the live site the same day.
 
 ## Changed since 2026-11-15
 
@@ -91,16 +100,16 @@ That snapshot (commit `5649437`) said the studio and giving were labelled sample
 | Code | [`JNabsRepo/uncard-starter`](https://github.com/JNabsRepo/uncard-starter), branch `main` |
 | Editor | Lovable project `3a7b58dd-a027-4ee9-9df4-96c469e3f8ac` — commits sync both ways |
 | Marketing + account site | **uncard.app** |
-| Gift links | *Superseded 2026-10-07 (`decisions/0006`): uncard.gifts is the product repo's own Cloudflare Worker `uncard-gifts` (`gifts/`), not a second Lovable project. Links stay on `uncard.app/c/<id>` until it is live and the owner switch `cards_on_gifts` is on; see `product/architecture.md`. 2026-11-23: cards still open on uncard.app; the gifts Worker runs 2 Oct code (the Roadmap, 22 Nov).* Original 2 Oct text: served from uncard.app at `/c/:id` today. Moving to **uncard.gifts** on a second Lovable project (W-48): D16 settled by Jordan's plan (`strategy/domain-tracking-seo.md`), confirmed 2026-10-06; `decisions/0006` (a Cloudflare Worker) is superseded. Earlier note: a Cloudflare Worker, `uncard-gifts`, created 2026-10-02, no route yet) |
-| DNS | Both domains on **Cloudflare** (Jordan's account). uncard.app and www point at Lovable's hosting (DNS only, not proxied). **invest.uncard.app** is a proxied placeholder record, so something on Cloudflare serves it (a Worker or Pages site, unverified). uncard.gifts has one proxied placeholder record and the route `uncard.gifts/*` → Worker `uncard-gifts`, which answers every address with a 404 "This uncard isn't here." (slice 1 of `decisions/0006`, 2026-10-02). No Worker routes on uncard.app |
-| Build docs (source of truth for status) | Start with the product repo's `docs/README.md` (what is current and what is live). Since 21 Oct, one folder per build: `docs/build-7/` and `docs/build-6/` (newest), `docs/look/`, `docs/studio-fix/`, `docs/offers/`, `docs/show-builder/`, `docs/big-bold-beautiful/`, `docs/studio/`, `docs/viewer/`, `docs/delight/`. Phase 3: `docs/phase-3/` (its `completion/CHECKPOINT.md` was last changed 24 Oct). Phases 0–5: `docs/review-2026-09-30/` |
+| Gift links | *Superseded 2026-10-07 (`decisions/0006`): uncard.gifts is the product repo's own Cloudflare Worker `uncard-gifts` (`gifts/`), not a second Lovable project. Links stay on `uncard.app/c/<id>` until it is live and the owner switch `cards_on_gifts` is on; see `product/architecture.md`. 2026-11-23: cards still open on uncard.app; the gifts Worker runs 2 Oct code (the Roadmap, 22 Nov). 2026-12-14: still true; `workers-live` is at 1 Nov, 1,064 commits behind `main`.* Original 2 Oct text: served from uncard.app at `/c/:id` today. Moving to **uncard.gifts** on a second Lovable project (W-48): D16 settled by Jordan's plan (`strategy/domain-tracking-seo.md`), confirmed 2026-10-06; `decisions/0006` (a Cloudflare Worker) is superseded. Earlier note: a Cloudflare Worker, `uncard-gifts`, created 2026-10-02, no route yet) |
+| DNS | Both domains on **Cloudflare** (Jordan's account). uncard.app and www point at Lovable's hosting (DNS only, not proxied). **invest.uncard.app** is a proxied placeholder record, so something on Cloudflare serves it (a Worker or Pages site, unverified). uncard.gifts has one proxied placeholder record and the route `uncard.gifts/*` → Worker `uncard-gifts`, which answers every address with a 404 "This uncard isn't here." (slice 1 of `decisions/0006`, 2026-10-02). No Worker routes on uncard.app. Since 9–11 Dec: hello@uncard.app forwards to the team through Cloudflare Email Routing, and two Customer.io sending subdomains are verified |
+| Build docs (source of truth for status) | Start with the product repo's `docs/README.md` (what is current and what is live). Since 21 Oct, one folder per build: `docs/ready-to-invite/`, `docs/email/`, `docs/launch/`, `docs/go-live/` and `release/` (newest, December), `docs/build-7/`, `docs/build-6/`, `docs/look/`, `docs/studio-fix/`, `docs/offers/`, `docs/show-builder/`, `docs/big-bold-beautiful/`, `docs/studio/`, `docs/viewer/`, `docs/delight/`. Phase 3: `docs/phase-3/` (its `completion/CHECKPOINT.md` was last changed 24 Oct). Phases 0–5: `docs/review-2026-09-30/` |
 
 ## Stack (verified)
 
 - **TanStack Start** (React, Vite, TypeScript), file-based routes in `src/routes/`
 - **Tailwind + shadcn/Radix** UI
 - **Supabase**: auth, Postgres with row-level security everywhere; **Drizzle** migrations, each with SQL tests
-- **AI**: Lovable AI gateway. Default model `openai/gpt-6-astra`. Never called by the build yet — every AI answer in the build's checks was a stand-in. *(Superseded 2026-11-06: real calls since 26 Oct. A route table now picks the model per job: Gemini 3.8 Flash for studio chat, Claude Opus 5.5 for show plans and builds, `openai/gpt-6-astra` for the one-call card. The build's own checks still use a stand-in gateway. 2026-11-23: the route table is unchanged at `327d4a47`.)*
+- **AI**: Lovable AI gateway. Default model `openai/gpt-6-astra`. Never called by the build yet — every AI answer in the build's checks was a stand-in. *(Superseded 2026-11-06: real calls since 26 Oct. A route table now picks the model per job: Gemini 3.8 Flash for studio chat, Claude Opus 5.5 for show plans and builds, `openai/gpt-6-astra` for the one-call card. The build's own checks still use a stand-in gateway. 2026-11-23: the route table is unchanged at `327d4a47`. 2026-12-14: the one-call card writer is `openai/gpt-6.3-astra` (12 Dec) and the Studio chat `openai/gpt-6.2-sol` (13 Dec).)*
 - **Bun** lockfile; `npm run dev` / `build` / `lint` / `format`
 
 ## What works today
@@ -110,6 +119,8 @@ That snapshot (commit `5649437`) said the studio and giving were labelled sample
 *Superseded again 2026-11-06: the caps and most switches were removed on 29–30 Oct. Card making has one stop button (closed on 3 Nov). Giving is free while we launch. The photo store exists (25 Oct). See `product/architecture.md`.*
 
 *Superseded again 2026-11-23: sign-in is for anyone 13 or older, with one age rule (Build 6); under 13 is refused. The site is team-only (the Roadmap, 22 Nov). Every screen has the new look, and the samples play from a ticket on Home and Examples. See the TL;DR above.*
+
+*Superseded again 2026-12-14: the launch version is published and no invitation has gone out; photos are off for the first wave; Stage plays uncards on phones. See the TL;DR above.*
 
 | Area | State |
 |---|---|
