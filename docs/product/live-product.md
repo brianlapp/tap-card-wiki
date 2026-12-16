@@ -22,7 +22,7 @@ UNCARD is live at **uncard.app**. No invitation had gone out on 14 Dec (the Road
 - **The database:** Lovable applied **0214 to 0220** live on 16 Dec as one script. That script only runs if every file through 0213 is already live, so the redesign's 0208 to 0213 (and 0207) were live by then, though `main`'s record still stops at 0181 and #184 (open) records only 0182 to 0186 and 0193 to 0206. Not live: 0187 to 0192.
 - **The Workers:** the gifts Worker still runs 1 Nov code, so cards open on uncard.app. There is no photo converter Worker.
 
-Open: 36 pull requests (16 Dec): 25 from Brian's side (all from 14 Dec, plus the long chat, the readiness page and two check fixes; #202, photos back on, was closed after #219 did it) and 11 from Jordan's (the Astra PRs and two records). The offline suite was not re-run at `3cc43257`. How it all fits together: `product/architecture.md`.
+Open: 36 pull requests (16 Dec): 25 from Brian's side (all from 14 Dec, plus the long chat, the readiness page and two check fixes; #202, photos back on, was closed after #219 did it) and 11 from Jordan's (the Astra PRs and two records). With #200, the offline suite at `3cc43257` stops only at the paid exam guard. How it all fits together: `product/architecture.md`.
 
 ## Changed since 2026-12-14
 
