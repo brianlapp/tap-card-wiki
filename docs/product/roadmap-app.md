@@ -1,9 +1,9 @@
 # The Roadmap App (build.uncard.app)
 
 **Status:** Draft
-**Updated:** 2026-11-06
+**Updated:** 2026-12-22
 **Owner:** Brian Lapp
-**Method:** Read from the private repo [`JNabsRepo/uncard-team-roadmap`](https://github.com/JNabsRepo/uncard-team-roadmap) at `main` = **`cdccea4`** (2026-11-03). Files: `README.md`, `AGENTS.md`, `docs/ARCHITECTURE.md`, `docs/OVERSIGHT.md`, the runbook, `docs/SETUP-AFTER-MERGE.md`, the build reports (`final.md`, `followup.md`, `playbook-v3.md`), `docs/agents/*.md`, sections 1 to 4 of `docs/MCP.md`, and `Walkthroughs.tsx` (the connect steps). Role use was checked in the code with grep. Live checks, no sign-in tried: `GET /agents` and an unsigned `POST /mcp` on 2026-11-06. **Not checked:** signing in, the live screens, the live database, or connecting any assistant. Where the repo's docs disagree, the newest (Playbook v3, 2 Nov) wins.
+**Method:** 2026-12-22 refresh: `main` = **`c0b62b4`** (21 Dec), 16 merged pull requests after `1f6e503` (`git log`, `gh pr list`); curl of `/agents`; the board's counts were not re-read. 2026-12-16 check: `main` is still **`1f6e503`** and 17 pull requests are still open (`git fetch`, `gh pr list`, 16 Dec); the board was not re-read, so everything below is as of 14 Dec. 2026-12-14 refresh: `main` = **`1f6e503`** (12 Dec), 23 commits after `eda822b`: Jordan's #16 to #21 (`gh pr list`); the 17 open pull requests; the live board through the Roadmap's own MCP on 14 Dec (`board_summary`, `next_ready`, `get_item`); curl of `/agents` and `/mcp`. 2026-11-23 refresh: `main` is still **`eda822b`** (no commits since 10 Nov); the open pull requests #2 to #15 (`gh pr list`); the live board through the Roadmap's own MCP on 23 Nov (`board_summary`, `next_ready`); curl of `/agents` and `/mcp`. 2026-11-15 refresh: `main` = **`eda822b`** (2026-11-10), five commits after `cdccea4`; the open pull requests #2 to #13 (`gh pr list`); the live board read through the Roadmap's own MCP on 15 Nov (`board_summary`, `get_item`); curl of `/agents` and `/mcp`. 2026-11-06 read: the private repo [`JNabsRepo/uncard-team-roadmap`](https://github.com/JNabsRepo/uncard-team-roadmap) at `main` = **`cdccea4`** (2026-11-03). Files: `README.md`, `AGENTS.md`, `docs/ARCHITECTURE.md`, `docs/OVERSIGHT.md`, the runbook, `docs/SETUP-AFTER-MERGE.md`, the build reports (`final.md`, `followup.md`, `playbook-v3.md`), `docs/agents/*.md`, sections 1 to 4 of `docs/MCP.md`, and `Walkthroughs.tsx` (the connect steps). Role use was checked in the code with grep. Live checks, no sign-in tried: `GET /agents` and an unsigned `POST /mcp` on 2026-11-06. **Not checked:** signing in, the live screens, the live database, or connecting any assistant. Where the repo's docs disagree, the newest (Playbook v3, 2 Nov) wins.
 
 ## TL;DR
 
@@ -11,8 +11,11 @@
 - It is its own app, with its own database and its own sign-in. It never reads uncard.app's database, its customers, the team brain or Slack (`docs/OVERSIGHT.md`, "Data boundaries").
 - Work moves from Ideas to Delivered in seven stages. Priority is a vote by all three partners. Roles are labels, not permissions.
 - People and assistants use it through three doors: the website, REST and MCP. All three run the same commands.
-- No real Claude, Claude Code or ChatGPT connection has been recorded yet. The connect steps below are **untried**.
-- On 2 Nov Jordan asked everyone to hold off adding things until he has organized it, and to keep agents human-directed ([`slack/2026-11.md`](../slack/2026-11.md)).
+- Real assistants run it now: Jordan's Claude and Brian's Claude both read and write through MCP, including clears, spec reviews, candidates and verifications. On 14 Dec the board held 68 items: 38 in Ideas, 22 in Plan & design, 3 in Review spec, 2 Ready to build, 1 Building ("Ready to invite"), 2 in Check & release (Tim's desktop test, Better covers) and **0 Delivered**. The 14 Dec ExO check (UR-78) names that as the weakest link: nothing has yet had a verification, a release decision and a rail approval together.
+- **New on `main` on 21 Dec:** 16 fixes from Brian's Claude (below), not live until two database changes and a publish.
+- **New on `main` from 23 Nov to 12 Dec** (Jordan's builder): a member's own assistant from a second frontier model can give the second clear, logged (#19, SQL 015); an inbox routing preview and shadow cases (#20); one reserved verification slot and independent first results (#21, SQL 016); two security updates (#16, #17).
+- On 23 Nov the board held 32 items (27 in Ideas, 5 in Plan & design).
+- On 2 Nov Jordan asked everyone to hold off adding things until he had organized it ([`slack/2026-11.md`](../slack/2026-11.md)); by 7 Nov he had filled the board with the sweep's work packages.
 
 ## How work moves through it
 
@@ -24,7 +27,7 @@ Ideas → Plan & design → Review spec → Ready to build → Building → Chec
 
 1. **Ideas.** Anything goes in. Each partner scores each idea from 1 to 10, and the queue is the average score. When two different partners **clear** an idea, it can get a spec.
 2. **Plan & design.** One drafter at a time takes the idea, writes the plan and prepares the spec.
-3. **Review spec.** Another partner (usually through their assistant) writes a review with suggestions marked *must*, *should* or *could*. The drafter answers every suggestion. Anyone can raise a concern. A concern never blocks.
+3. **Review spec.** Another partner (usually through their assistant) writes a review with suggestions marked *must*, *should* or *could*. The drafter answers every suggestion. Anyone can raise a concern. A concern never blocks. **One review is enough (9 Nov):** after it, the drafter keeps editing until the spec is ready, with no second review. **Second-provider review (10 Nov):** if the other two partners aren't available, the drafter's own assistant may review, if it declares a top-tier model from a different company than the one that drafted the spec.
 4. **Ready to build.** The spec must be cleared, testable, measurable, reversible and fully reviewed. Then it is frozen as **Final v{n}**, and anyone can pick it up. No one person's approval is needed.
 5. **Building.** **Take this build** hands a Ready item to your own assistant or to a builder key. Opening the sheet claims nothing. The builder saves checkpoints. If its session runs out of usage, any partner can press **Continue**.
 6. **Check & release.** A different agent or person checks the build. Some work can't be undone, touches accounts or payments, or changes a public promise. That work needs one release approval from a partner who neither drafted nor built it. **The Roadmap never merges, deploys or publishes anything.** A person does that and records it.
@@ -41,7 +44,7 @@ The **Needs you** page lists what is waiting on you: scores, clears, reviews, st
 - a verifier's escalated question about a build;
 - delivery requests, which go to "the integrator (Brian by default)".
 
-One leftover still reads roles: lesson promotion. The builder flagged it as open (`playbook-v3.md`). Older docs (the 1 Nov runbook, `final.md`) say only Jordan sets priority and Brian must review releases. Playbook v3 replaced both rules.
+Promoting a *protected* lesson needed the domain owner, then Jordan. Since #5 (merged 21 Dec, not live yet) any two different partners can do it. Older docs (the 1 Nov runbook, `final.md`) say only Jordan sets priority and Brian must review releases. Playbook v3 replaced both rules.
 
 **Assistants and keys.** An assistant is your Claude or ChatGPT, connected with your sign-in. It acts as you and is labelled "via <assistant>". A key is for a build agent and is made on the site.
 
@@ -101,7 +104,7 @@ On the approval page you sign in, name the connection, and pick **Read** (always
 - **Stack:** TanStack Start (React 19, Vite) on Lovable Cloud, which is Supabase Postgres plus private storage. This is a separate database from uncard.app's (`docs/ARCHITECTURE.md`).
 - **GitHub sync:** `main` syncs both ways with Lovable. Keep `main` building, and never force-push or rewrite pushed history (`AGENTS.md`).
 - **Built by** Jordan's Sonnet 5.5 build agent, 1 to 3 Nov 2026 (git log).
-- **Migrations:** `db/migrations/001` to `014`, plain SQL files. To apply one, a person pastes it into the Lovable chat and checks its size and fingerprint. Never apply SQL from code.
+- **Migrations:** `db/migrations/001` to `018` (017 and 018 are not live yet), plain SQL files. To apply one, a person pastes it into the Lovable chat and checks its size and fingerprint. Never apply SQL from code.
 - **Outside calls:** only `api.github.com`, for an optional copy of items as GitHub Issues.
 - **Docs:** `docs/spec/` (the source of truth), `docs/OVERSIGHT.md`, `docs/MCP.md` (generated), `docs/agents/`, `docs/integrations/`, `docs/build-reports/`.
 
@@ -114,6 +117,19 @@ On the approval page you sign in, name the connection, and pick **Read** (always
 | `src/routes/`, `src/components/roadmap/` | Pages and screens |
 | `db/migrations/`, `tools/`, `tests/` | SQL, helper scripts, tests |
 
+## Merged on 21 Dec, and what is open
+
+16 pull requests from Brian's Claude merged on 21 Dec (`main` = `c0b62b4`). **They reach the live board only after Jordan applies two database changes (SQL 017 and 018) and publishes.** What they change:
+
+- **Needs you:** stale review and drafter cards close by themselves (#4, SQL 017), and Acknowledge takes a card off the count (#6).
+- **Cards:** an item's description can be edited after it is made (#2); a child card takes its parent's clears (#23).
+- **Builds:** a candidate can link its pull request (#7, SQL 018); a builder or verifier key can read the item it works on (#8); the release policy counts a key as the partner who made it (#10).
+- **Lessons and files:** any two partners promote a protected lesson (#5); a scanned PDF says "No searchable text" (#9).
+- **Sign-in:** assistants stay connected when two sessions refresh at once (#15); the sign-in page no longer offers "Create your account" (#14).
+- **Checks and docs:** the browser checks pass again (#3); true tool labels and a tidy-up (#11, #12); one spec file, v2.2 (#13); the single verification slot tested on a real PostgreSQL (#22).
+
+Open: Jordan's #18 (a reviewed plan becomes the new Final version when the old one is stale).
+
 ## Live status
 
 | Check | Result | Date | Source |
@@ -122,17 +138,19 @@ On the approval page you sign in, name the connection, and pick **Read** (always
 | Unsigned `POST /mcp` | 401, asks for a sign-in token (expected) | 2026-11-06 | curl |
 | Partners given access | Jordan gave all three access | 2026-11-02 | [`slack/2026-11.md`](../slack/2026-11.md) |
 | Migration 014 (Playbook v3) | "Not applied anywhere" | 2026-11-02 | `playbook-v3.md` |
-| Real Claude, Claude Code or ChatGPT connection | Not done | 2026-11-03 | `playbook-v3.md` |
+| Real Claude, Claude Code or ChatGPT connection | Done: Jordan's Claude writes through MCP; Brian's Claude reads through the claude.ai connector | 2026-11-13, 2026-11-15 | the board (UR-32's author line), this refresh |
+| Playbook v3 working live | Yes: clears, drafters and peer-review requests show on live items (UR-24, UR-30), so migration 014 is applied | 2026-11-15 | `board_summary`, `get_item` |
+| `GET /agents`, unsigned `POST /mcp` | 200 and 401 (expected) | 2026-11-15, 2026-11-23, 2026-12-14; `/agents` again 2026-12-22 | curl |
+| Second clear by a second frontier model | Working live: "cleared by Jordan and GPT-6.3 Astra" on UR-74 and UR-76 | 2026-12-13 | the board's Needs-you notices |
+| Verification by a non-builder | Working live: Jordan's Claude verified UR-42/c2 with its own run | 2026-12-11 | UR-42#m110 |
 
 The `/agents` page builds itself in the browser, so its text was not checked. **Unknown:** which commit is published, which migrations are live, who has signed in, whether the GitHub copy and the scheduled jobs are on.
 
 ## Open questions
 
-- Is migration 014 applied on the live site? Until it is, the Playbook v3 tools fail there (`playbook-v3.md`).
 - Who connects first and records it? The compatibility table on the site starts empty.
-- When does Jordan lift the 2 Nov "hold off" ask?
-- Lesson promotion still checks roles. Who is the "second key" now that roles are labels?
-- The 1 Nov runbook and `final.md` still describe Jordan-only priority and required reviewers. Should they be marked superseded in the repo?
+- When will SQL 017 and 018 be applied and the 21 Dec merges published?
+- The 1 Nov runbook and `final.md` still describe Jordan-only priority and required reviewers. Spec v2.2 (#13, merged 21 Dec) folds everything into one spec, and #11 marks the older design notes as replaced.
 
 ## Sources
 

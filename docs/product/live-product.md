@@ -1,31 +1,86 @@
 # The Live Product (MVP)
 
 **Status:** Draft — snapshot of a moving target
-**Updated:** 2026-11-09
+**Updated:** 2026-12-22
 **Owner:** Brian Lapp
-**Method:** 2026-11-06 refresh: TL;DR, "Changed since 2026-10-21" and the dated notes below read from `origin/main` at `6e0997d6` (2026-11-03) and the unmerged branch `devin/1793889643-show-phase3b` (5 Nov): the show builder reports, the studio and Big Bold Beautiful reports, the `db/` and `cron/` READMEs and commit messages. The how, with sources, is in `product/architecture.md`. 2026-10-21 refresh: TL;DR, "Changed since 2026-10-02" and the superseded notes read from `origin/main` at `84977d9` (2026-10-19): the Phase 3 completion folder (`CHECKPOINT.md`, `LIVE-STATE.md`, `ACTIVATION.md`, `FLAGS.md`) and the completion report. The how is in `product/architecture.md`. The rest of the page is the original snapshot, read at commit `ffd1adc` (2026-10-02): the five phase reports in `docs/review-2026-09-30/build-reports/`, `db/README.md`, `roadmap.md`, Oy's round-2 prompt and `src/uncard/catalogue/support.ts`. Not checked in a browser here — what's "live" is what the build agent's reports say it published. **Build status changes daily — for anything current, read the product repo, not this page.**
+**Method:** 2026-12-22 refresh: TL;DR and "Changed since 2026-12-16" read at `origin/main` = **`a9587d20`** (21 Dec), 144 commits after `3cc43257`: the merged pull requests, `db/applied.txt`, `release/switches.json`, `gh pr list`, and the live site's `/release.json` (22 Dec). **Not checked:** the live screens, server settings and the live database. 2026-12-16 second refresh: TL;DR and the 16 Dec lines of "Changed since 2026-12-14" read at `origin/main` = **`3cc43257`** (16 Dec), 54 commits after `b9f50ca4`: the release commit `1eaaa6c4` and the pull requests it closed (#217 to #219, #221 to #227), the 0214 to 0220 bundle and Lovable's migration copy, the Studio's pack choice and photo setting, and `gh pr list` (open, 16 Dec). **Not checked:** the live site, whether the Studio direction setting is on live, the live database itself, the Roadmap and Slack. First 2026-12-16 refresh: read at `origin/main` = **`b9f50ca4`** (15 Dec), 27 commits after `10e9fec5`: the seven merged pull requests (#204 to #207, #214 to #216), `src/uncard/redesign.ts`, `release/switches.json`, `db/applied.txt`, `docs/README.md`, `docs/redesign/REVIEW.md`, the Studio start page and homepage code, and `gh pr list` (open, 16 Dec). **Not re-checked:** the live site (its release tag was not read again), the live database, the Roadmap and Slack. 2026-12-14 refresh: TL;DR and "Changed since 2026-11-23" read at `origin/main` = **`10e9fec5`** (13 Dec), 411 commits after `327d4a47`: `docs/README.md`, `db/applied.txt`, `release/`, the route table, `gh pr list` (merged and open, 14 Dec), open pull request #184's record of live SQL, the Roadmap (UR-42, UR-62, UR-78) and Slack. The live site's release tag was read in a browser on 14 Dec; nothing else was checked live. The how, with sources, is in `product/architecture.md`. 2026-11-23 refresh: read at `327d4a47` (22 Nov). 2026-11-15 refresh: read at `e4867c71` (11 Nov) and Jordan's hand-off card (UR-32, 12 Nov). 2026-11-06 refresh: read at `6e0997d6` (3 Nov) and the Phase 3b branch. 2026-10-21 refresh: read at `84977d9` (19 Oct), the Phase 3 completion folder and report. The rest of the page is the original snapshot, read at `ffd1adc` (2 Oct): the five phase reports in `docs/review-2026-09-30/build-reports/`, `db/README.md`, `roadmap.md`, Oy's round-2 prompt and `src/uncard/catalogue/support.ts`. **Build status changes daily — for anything current, read the product repo (start with its `docs/README.md`), not this page.**
 
 ## TL;DR
 
-UNCARD is live at **uncard.app**. The last publish named in the product repo is commit **`4487dbce`** (1 Nov); which commit is published now is unknown. Since 19 Oct the team moved from "built and switched off" to trying it for real:
+UNCARD is live at **uncard.app**, at commit `ea853621` of 19 Dec (its public release tag, read 22 Dec). So the 15 Dec redesign, the 16 Dec Studio release and the 19 Dec delivery work are published. No invitation had gone out on 14 Dec (the Roadmap; not re-read).
 
-- Making opened in a practice window on 25 Oct (by 27 Oct it held Jordan, Brian and Tim). Real model calls have been made since 26 Oct.
-- Most switches, budgets and time limits were removed (29–30 Oct). Card making now has one stop button, which read **closed** on 3 Nov. Claude opens it only around Jordan's tests.
-- In `main`'s code since 2 Nov, **one model call writes a whole card**. Giving is free while we launch; there are no payments.
-- The newest work is the **show builder** (3 Nov): a card the recipient plays one section at a time. It runs only from staff Lab buttons. The sender's version is not authorized yet.
-- The database has **161 migration files** (0000 to 0160, last added 1 Nov), plus show files applied on 3 Nov. Four more show files wait for Claude to apply.
+**On the live site now:**
 
-As recorded on 5 Nov, `main` is frozen at `6e0997d6` while Jordan runs the paid feasibility test. One exception since: a security update to two code libraries landed on `main` on 7 Nov (`1cb67edb`). Nothing else changed. Lovable credits were topped up on 8 Nov, so the test can run. How it all fits together: `product/architecture.md`.
+- **One open chat to start**, with Quick questions as an option. Short replies, at most one question, and before a first build it asks only for what is missing. Directions (the writer offers an idea, the giver accepts or corrects it) run only if their server setting is on; not checked.
+- **The redesigned site and homepage**: new public pages, account page and phone Studio; Jamie's, Mum's and Steph's examples play from the homepage.
+- **Photos** from the + button, still images only. **A private first play** of the draft.
+- **Owner-approved lines** (19 Dec, #239): if a finished uncard stops on a line that cannot be traced to the giver, the owner can confirm that line and keep the uncard, without paying for another build. It has its own server setting; not checked.
+- **Safer sharing** (19 Dec): play, review and sharing always use the edition the maker confirmed, and a refused link is not handed out until it is checked again.
+
+**On `main`, waiting for the next publish** (23 pull requests merged 21 Dec, `a9587d20`):
+
+- Tapping "No" in the chat no longer stops later word edits (#231), and a change asked for during a build reaches the writer (#243).
+- A build that quotes a few of the giver's words no longer fails for it (#230). "Just make it" starts the first build, and an uncard that cannot open says so (#236).
+- The examples: a real basket and snack bag, songs played by a band (#229), and each moment opens at its top (#246, #247).
+- Connected apps can make a card again (#232). Sign-in emails can go through Customer.io, off until its key is set (#161).
+
+**Built and off:** a guest start before sign-in, each new card choosing its own world, and all email. **The database** is live through 0186, and 0193 to 0223; 0187 to 0192 are not live. **The gifts Worker** still runs 1 Nov code, so cards open on uncard.app.
+
+Open: 27 pull requests (22 Dec), 17 from Brian's side and 10 from Jordan's. How it all fits together: `product/architecture.md`.
+
+## Changed since 2026-12-16
+
+- **19 Dec** (Jordan's builder): owner-approved lines, the first note kept through sign-in, and sharing tied to the confirmed edition (#239 to #242). SQL 0221 to 0223 applied live by Lovable. Published at `ea853621`.
+- **21 Dec** (Brian's Claude): 23 pull requests merged, listed in `product/architecture.md`. No SQL. Not published yet.
+
+## Changed since 2026-12-14
+
+- **16 Dec, the Studio release** (#217, release commit `1eaaa6c4`; #218, #219 and #221 to #227 closed into it, Jordan's builder): directions in the chat (`studio-6.1`, behind a switch) and in the guest chat (`guest-1.1`, off); a build checked against its direction; the compact Studio with a private first play; the closing editable on existing chats; the age fix; photos back on the new layout.
+- **16 Dec, Lovable**: the database types, its build config package (2.26.5 to 2.28.0), and **0214 to 0220 applied live** as one script (`3cc43257`).
+- **15 Dec, worlds** (#204 to #206, Jordan's builder): stage directions are versioned and survive edits; the artwork, type and choices drive the shared player. New cards choosing their world is off.
+- **15 Dec, the Uncard redesign** (#207 and #214, Jordan's builder): rollout switches, consent, guest chat cleanup monitoring, the phone Studio, a guest design, a clear account check and the guest-to-gift flow. All four of its switches were off, and its SQL (0208 to 0213) was staged, not live (live by 16 Dec, see the TL;DR). Draft words for Terms, Privacy and What we collect wait for owner and legal review.
+- **15 Dec, #215**: switched on the redesigned layout (`REDESIGN_LAYOUT`) and the adaptive chat (`ADAPTIVE_CHAT`). Guest starts and journey measurement stay off. No database change.
+- **15 Dec (16 Dec UTC), #216**: the homepage with playable examples and "Ask Bean".
+- **Previous TL;DR (14 Dec, at `10e9fec5`), kept as history:** the launch version ("Ready to invite", 9 Dec: the true wait, words kept through sign-in, launch limits, Admin's Launch page, photos off, honest Home words); Tim's desktop test (1 to 11 Dec); the learning spine and the live quality test (9 Dec); card builds working again and the hourly build watch (12 Dec); the phone redesign with Stage in the Studio (12 to 13 Dec); email built and off (11 Dec).
+
+## Changed since 2026-11-23
+
+- **1 Dec**: Jordan's Claude merged #74 to #88 (checks brought up to today's screens, the privacy notice on both hosts, a returning visitor starts at moment 1) and #105 and #108 (Tim's desktop test: the plain bugs and the layout).
+- **8 Dec**: library security updates and size limits on the agents' doors (#110 to #121); a lost writer call stops its build; Tim's desktop test steps 2 to 4.
+- **9 Dec, the launch version** (UR-46), merged from one tested release candidate: everything in the first TL;DR line, plus the learning spine, the live quality test and the nightly rebuild fix.
+- **11 Dec**: Tim's Home words; the footer shows hello@uncard.app; the email stack (#154 to #158, off); the Studio stops repeating itself; the chat's own age buttons save. Jordan published the launch version by this morning (release tag `de416ec0`).
+- **12 Dec**: card builds sent again (0193, live) and the hourly build watch (0194, live); the Astra build's first stages (release evidence, gift recovery, weekly outcomes); the phone redesign stack (#189 to #194), with the writer on GPT-6.3 Astra.
+- **13 Dec**: phone writing stays visible and edits apply during a build (#195); the Studio chat on GPT-6.2 Sol (#196); two sections saved together (#197); UR-77 keeps each new card separate from the giver's others, with its new writer instructions and ending behind off settings (#198). Jordan made full uncards on the live site the same day.
+
+## Changed since 2026-11-15
+
+- **14–17 Nov**: Brian's Claude opened pull requests #5 to #39: better cards (parts 1 to 6c), the database checks passing on today's schema, Promotions Manager fixes, UX-review fixes, a guest can take their words back, a card made before "under 13" is not given as an adult's, and show builder Phase 3b on today's code.
+- **17–18 Nov, the Studio fix** (UR-33, Jordan's builder): ten slices (#45 to #54), then Brian's rulings and review fixes (#55). Writer packs `studio-5.1` and `studio-5.2` registered; the app uses one only after Jordan approves it, and which is on today is unknown.
+- **18–19 Nov, the integration base** (#57): all of the above in one branch, which became `main` on 19 Nov.
+- **19–20 Nov, the new look** (UR-34): every screen restyled, with every function kept. SQL 0150 to 0169 applied live on 20 Nov (UR-35). Jordan published `503dec06` on 20 Nov.
+- **20 Nov**: a whole-system review (UR-37, Jordan's Codex). Build 6 was written from it.
+- **21 Nov, Build 6** (UR-38): the age rule, a child's uncard, nothing lost, nothing invented, guests come back, the pricing page tells the truth. SQL 0170 to 0174 live the same day.
+- **21–22 Nov, Build 7** (UR-39): the finish. SQL 0175 live on 22 Nov. Published (the Roadmap, 22 Nov).
+- **22 Nov**: on Jordan's instruction, #68 to #73 merged: the Promotions Manager's review faults, a failed night now fails visibly, deletion replay gets "Go on", the recipient's first screen loads lighter, and three check fixes. They wait for the publish of `327d4a47`.
+- **22–23 Nov**: Brian's Claude opened #74 to #89; none merged yet.
+
+## Changed since 2026-11-06
+
+- **7 Nov**: a security update to two code libraries (`1cb67edb`).
+- **10 Nov, Kit 1.1** (Devin): five toys, a finale recap and opt-in weather for shows; old shows play exactly as before. A dev-server security patch (Claude).
+- **11 Nov, Promotions Manager** (Jordan's Codex): built in six slices, pushed to `main` without pull requests; four SQL files applied live; manager and Growth offers off.
+- **12–13 Nov**: Jordan handed the Promotions Manager and the TY Growth Engine to Brian (Roadmap UR-32). The Growth Engine lives in its own repo, not deployed.
+- **14–15 Nov**: Brian's Claude opened pull requests #5 to #32; none merged yet. *(Superseded 2026-11-23: merged on 19 Nov through the integration base, #57.)*
 
 ## Changed since 2026-10-21
 
-The 21 Oct refresh described Phase 3 as built and switched off. Since then (details and sources in `product/architecture.md`, "What changed since 19 Oct"):
+The 21 Oct refresh described Phase 3 as built and switched off. Since then (details and sources in `product/architecture.md`, "What changed from 19 Oct to 11 Nov"):
 
 - **20–24 Oct, M13 merged** (Codex): honest public pages, sample uncards, an invite-only test window.
 - **25–27 Oct, studio practice** (Claude): a two-pane studio, photos, the age line at 13. Practice windows opened; the one from 27 Oct held Jordan, Brian and Tim. The agent door's database part went live on 27 Oct.
 - **28–30 Oct, Delight and Big Bold Beautiful**: new kinds of moment, 20 themes, the shared Uncard Viewer, free-launch giving. Most switches and limits were removed, and the practice-window tables were dropped.
 - **31 Oct–2 Nov**: the cron Worker took over each model call. Its minute timer was switched off on 1 Nov after an unattended build kept making calls. Then one call per card.
-- **3 Nov, show builder Phases 1–3** (Devin and Claude). Phase 3b is on a branch (5 Nov).
+- **3 Nov, show builder Phases 1–3** (Devin and Claude). Phase 3b is on a branch (5 Nov). *(On `main` since 19 Nov, #34.)*
 
 ## Changed since 2026-10-02
 
@@ -67,23 +122,33 @@ That snapshot (commit `5649437`) said the studio and giving were labelled sample
 | Code | [`JNabsRepo/uncard-starter`](https://github.com/JNabsRepo/uncard-starter), branch `main` |
 | Editor | Lovable project `3a7b58dd-a027-4ee9-9df4-96c469e3f8ac` — commits sync both ways |
 | Marketing + account site | **uncard.app** |
-| Gift links | *Superseded 2026-10-07 (`decisions/0006`): uncard.gifts is the product repo's own Cloudflare Worker `uncard-gifts` (`gifts/`), not a second Lovable project. Links stay on `uncard.app/c/<id>` until it is live and the owner switch `cards_on_gifts` is on; see `product/architecture.md`.* Original 2 Oct text: served from uncard.app at `/c/:id` today. Moving to **uncard.gifts** on a second Lovable project (W-48): D16 settled by Jordan's plan (`strategy/domain-tracking-seo.md`), confirmed 2026-10-06; `decisions/0006` (a Cloudflare Worker) is superseded. Earlier note: a Cloudflare Worker, `uncard-gifts`, created 2026-10-02, no route yet) |
-| DNS | Both domains on **Cloudflare** (Jordan's account). uncard.app and www point at Lovable's hosting (DNS only, not proxied). **invest.uncard.app** is a proxied placeholder record, so something on Cloudflare serves it (a Worker or Pages site, unverified). uncard.gifts has one proxied placeholder record and the route `uncard.gifts/*` → Worker `uncard-gifts`, which answers every address with a 404 "This uncard isn't here." (slice 1 of `decisions/0006`, 2026-10-02). No Worker routes on uncard.app |
-| Build docs (source of truth for status) | Since 21 Oct, one folder per build in the product repo: `docs/show-builder/` (newest), `docs/big-bold-beautiful/`, `docs/studio/`, `docs/viewer/`, `docs/delight/`. Phase 3: `docs/phase-3/` (its `completion/CHECKPOINT.md` was last changed 24 Oct). Phases 0–5: `docs/review-2026-09-30/` |
+| Gift links | *Superseded 2026-10-07 (`decisions/0006`): uncard.gifts is the product repo's own Cloudflare Worker `uncard-gifts` (`gifts/`), not a second Lovable project. Links stay on `uncard.app/c/<id>` until it is live and the owner switch `cards_on_gifts` is on; see `product/architecture.md`. 2026-11-23: cards still open on uncard.app; the gifts Worker runs 2 Oct code (the Roadmap, 22 Nov). 2026-12-14: still true; `workers-live` is at 1 Nov, 1,064 commits behind `main`. 2026-12-16: still true, 1,091 behind at `b9f50ca4` and 1,145 at `3cc43257`. 2026-12-22: still true, 1,289 behind at `a9587d20`.* Original 2 Oct text: served from uncard.app at `/c/:id` today. Moving to **uncard.gifts** on a second Lovable project (W-48): D16 settled by Jordan's plan (`strategy/domain-tracking-seo.md`), confirmed 2026-10-06; `decisions/0006` (a Cloudflare Worker) is superseded. Earlier note: a Cloudflare Worker, `uncard-gifts`, created 2026-10-02, no route yet) |
+| DNS | Both domains on **Cloudflare** (Jordan's account). uncard.app and www point at Lovable's hosting (DNS only, not proxied). **invest.uncard.app** is a proxied placeholder record, so something on Cloudflare serves it (a Worker or Pages site, unverified). uncard.gifts has one proxied placeholder record and the route `uncard.gifts/*` → Worker `uncard-gifts`, which answers every address with a 404 "This uncard isn't here." (slice 1 of `decisions/0006`, 2026-10-02). No Worker routes on uncard.app. Since 9–11 Dec: hello@uncard.app forwards to the team through Cloudflare Email Routing, and two Customer.io sending subdomains are verified |
+| Build docs (source of truth for status) | Start with the product repo's `docs/README.md` (what is current and what is live). Since 21 Oct, one folder per build: `docs/redesign/` and `docs/creative/` (15 Dec), `docs/ready-to-invite/`, `docs/email/`, `docs/launch/`, `docs/go-live/` and `release/` (newest, December), `docs/build-7/`, `docs/build-6/`, `docs/look/`, `docs/studio-fix/`, `docs/offers/`, `docs/show-builder/`, `docs/big-bold-beautiful/`, `docs/studio/`, `docs/viewer/`, `docs/delight/`. Phase 3: `docs/phase-3/` (its `completion/CHECKPOINT.md` was last changed 24 Oct). Phases 0–5: `docs/review-2026-09-30/` |
 
 ## Stack (verified)
 
 - **TanStack Start** (React, Vite, TypeScript), file-based routes in `src/routes/`
 - **Tailwind + shadcn/Radix** UI
 - **Supabase**: auth, Postgres with row-level security everywhere; **Drizzle** migrations, each with SQL tests
-- **AI**: Lovable AI gateway. Default model `openai/gpt-6-astra`. Never called by the build yet — every AI answer in the build's checks was a stand-in. *(Superseded 2026-11-06: real calls since 26 Oct. A route table now picks the model per job: Gemini 3.8 Flash for studio chat, Claude Opus 5.5 for show plans and builds, `openai/gpt-6-astra` for the one-call card. The build's own checks still use a stand-in gateway.)*
+- **AI**: Lovable AI gateway. Default model `openai/gpt-6-astra`. Never called by the build yet — every AI answer in the build's checks was a stand-in. *(Superseded 2026-11-06: real calls since 26 Oct. A route table now picks the model per job: Gemini 3.8 Flash for studio chat, Claude Opus 5.5 for show plans and builds, `openai/gpt-6-astra` for the one-call card. The build's own checks still use a stand-in gateway. 2026-11-23: the route table is unchanged at `327d4a47`. 2026-12-14: the one-call card writer is `openai/gpt-6.3-astra` (12 Dec) and the Studio chat `openai/gpt-6.2-sol` (13 Dec). 2026-12-16: the route table is unchanged at `b9f50ca4`; the Studio chat now sends the adaptive pack `studio-6.0` on the same Sol route. Still unchanged at `3cc43257`, where `studio-6.1` is built behind a switch.)*
 - **Bun** lockfile; `npm run dev` / `build` / `lint` / `format`
 
 ## What works today
 
-*Partly superseded 2026-10-21. `/worlds` and `/scenes` now redirect to the home page, and worlds and scenes are internal knowledge, not a menu. `/make` is always the conversation studio, closed, and `?studio=1` is ignored. Card-making caps are now 1,000 calls a day, 30 a job and 200 a person a day (still off). Read the rest as the 2 Oct picture.*
+*Partly superseded 2026-10-21. `/worlds` and `/scenes` now redirect to the home page, and worlds and scenes are internal knowledge, not a menu. `/make` is always the conversation studio, closed, and `?studio=1` is ignored. Card-making caps were raised, per day, per job and per person (still off). Read the rest as the 2 Oct picture.*
 
 *Superseded again 2026-11-06: the caps and most switches were removed on 29–30 Oct. Card making has one stop button (closed on 3 Nov). Giving is free while we launch. The photo store exists (25 Oct). See `product/architecture.md`.*
+
+*Superseded again 2026-11-23: sign-in is for anyone 13 or older, with one age rule (Build 6); under 13 is refused. The site is team-only (the Roadmap, 22 Nov). Every screen has the new look, and the samples play from a ticket on Home and Examples. See the TL;DR above.*
+
+*Superseded again 2026-12-14: the launch version is published and no invitation has gone out; photos are off for the first wave; Stage plays uncards on phones. See the TL;DR above.*
+
+*Superseded again 2026-12-16: on `main`, the site has the redesigned layout and the Studio starts as one open chat (the adaptive pack `studio-6.0`); a guest start is built and off. Whether this is published was not re-checked. See the TL;DR above.*
+
+*Superseded again 2026-12-16, later: on `main` at `3cc43257`, photos are offered again on the new layout, the Studio is compact with a private first play, and directions (`studio-6.1`) are built behind a switch. See the TL;DR above.*
+
+*Superseded again 2026-12-22: all of that is published (release tag `ea853621`). See the TL;DR above.*
 
 | Area | State |
 |---|---|
@@ -95,7 +160,7 @@ That snapshot (commit `5649437`) said the studio and giving were labelled sample
 | Giving | **Built and published**, but nothing can be given until the studio opens. Unknown, closed or withdrawn links all show the same "This uncard isn't here." page |
 | Card lab | `/admin/lab` — make a test card and watch every model call, its tokens and cost. Unused: card-making is off |
 | Admin | Tabs: People and cards, Testers, Metrics, Gifts. Panels for the card-making switch and the studio (owner only) |
-| Card-making | **Off.** Limits unchanged: 60 calls a day, 30 per card |
+| Card-making | **Off.** Daily and per-card call limits unchanged |
 | Payments | **Off.** None built |
 | Celebrations (Phase 6) | **Not built.** The build agent ran out of room in its session; it's the next job |
 
@@ -116,7 +181,9 @@ Who may use it while it's shut to the public (D24 default): a live Golden Pass h
 
 ## What giving will feel like (built, waiting on the studio)
 
-- An approved uncard gets a **private link**, with an optional **4–8 digit PIN**. Five wrong PIN tries lock it for 15 minutes.
+*Superseded 2026-11-23 for hosting: while we launch, a link stays open until the giver closes it (0118). Giving is built and free; see `product/architecture.md`.*
+
+- An approved uncard gets a **private link**, with an optional **4–8 digit PIN**. Repeated wrong PIN tries lock it for a while.
 - The giver can copy the link or close it again. **Staff** can withdraw a gift (with a reason), restore it, or look at it read-only — every look is audited.
 - **Hosting:** three calendar months from first publish; Golden Pass gifts stay up past that.
 - **Still "coming soon":** share tiles, captions and keepsake downloads. The rule that keeps the private letter off them is built and tested.
@@ -127,7 +194,7 @@ Who may use it while it's shut to the public (D24 default): a live Golden Pass h
 - **Only the owner** makes admins, switches card-making or the studio on, or changes their limits. Brian and Tim are promoted by the owner login after they sign in (D4). **Contradiction:** in Slack on 30 Sep Jordan told Brian "You are now admin" (Oy granted it), but every phase report through 2 Oct still lists D4 as open. Unverified which is current.
 - **Golden Pass:** granted by email, even before sign-up, singly or as a list of up to 50. Covers everything, including hosting past three months (D8).
 - **Suspend and restore** exist. A suspended person sees "contact [contact email]" — the address is still a placeholder (D20), so nobody should be suspended yet.
-- **Cloudflare:** since 2026-10-02 Brian is **Domain Administrator** on uncard.app and uncard.gifts (plus Workers Routes), not a member of Jordan's account (Jordan confirmed full admin on both domains in Slack, 2 Oct). So he can change DNS, settings, SSL, cache and Worker *routes*. Deploying Worker *code* is account-level: hand Jordan a ready-to-run prompt for his Codex, or ask him to do it (his preference, 2 Oct). Brian's agents use a zone-only API token (1Password: "Cloudflare API Token (uncard)"). Changing DNS touches the live site, so tell the team before you do.
+- **Cloudflare:** since 2026-10-02 Brian is **Domain Administrator** on uncard.app and uncard.gifts (plus Workers Routes), not a member of Jordan's account (Jordan confirmed full admin on both domains in Slack, 2 Oct). So he can change DNS, settings, SSL, cache and Worker *routes*. Deploying Worker *code* is account-level: hand Jordan a ready-to-run prompt for his Codex, or ask him to do it (his preference, 2 Oct). On 15 Nov Jordan widened Brian's Cloudflare access to just short of workspace admin (Slack, 15 Nov). Changing DNS touches the live site, so tell the team before you do.
 - **Everything is audited:** every access, settings or gift-withdrawal change writes an `admin_audit` row in the same transaction.
 - **The browser never writes** account, job, allowance or card tables. Roles are checked server-side only.
 
@@ -143,7 +210,7 @@ Who may use it while it's shut to the public (D24 default): a live Golden Pass h
 6. **Avoid-list check**: short items ban their words; long ones become a topic one extra model call checks the finished card for. The person's name and facts are never banned. A scene that breaks the list is rewritten up to twice, then the card stops rather than show it.
 7. **Assemble** into the player's card spec and save a draft.
 
-**Rough cost shape (unverified until the first real run):** about 10–12 model calls a card; a typical studio session about 15, a talkative one up to 30. The daily cap of 60 holds two to four sessions.
+**Rough cost shape (unverified until the first real run):** about 10–12 model calls a card; a typical studio session about 15, a talkative one up to 30. The daily cap then held two to four sessions.
 
 **Guard rails, enforced in the database:** card-making switch (off by default); call caps; failed or timed-out jobs refund their attempt; a card's look must differ on 4 of 6 axes from the last 20 in its world. Every model call's cost is recorded — model prices are still empty, so costs read "Unknown" until Jordan enters them (D14).
 
@@ -162,11 +229,11 @@ First-party only. **Recipients are never tracked.** The Metrics tab adds up **22
 
 **Never measured:** anything about who opens a card; third-party analytics, pixels or scripts; card or brief text, names, birthdays, emails or private messages; keystrokes, session replay or emotion scores.
 
-**Nightly job** (daily totals, clears raw records after 13 months): built and tested, **not scheduled**. Lovable's agent can't create it; Jordan has to add it in the Lovable editor under Cloud → Jobs (D21). *(Superseded 2026-11-06: the nightly job is the Cloudflare Worker `uncard-cron`, which a 1 Nov commit records as deployed. Whether a night has run is unknown. See `product/architecture.md`.)*
+**Nightly job** (daily totals, clears raw records after 13 months): built and tested, **not scheduled**. Lovable's agent can't create it; Jordan has to add it in the Lovable editor under Cloud → Jobs (D21). *(Superseded 2026-11-06: the nightly job is the Cloudflare Worker `uncard-cron`, which a 1 Nov commit records as deployed. Whether a night has run is unknown. See `product/architecture.md`. 2026-11-23: it has run 22 times; the last 7 nights ended "partial", cause not read yet (the Roadmap, 22 Nov).)*
 
 ## Database (13 migrations)
 
-*Superseded 2026-11-06: the repo records **161** migration files (0000 to 0160, last added 1 Nov), plus show files applied on 3 Nov through Lovable's database API, and 4 staged. See "The data layer" in `product/architecture.md`. (21 Oct note: 80 applied, read 16 Oct.)*
+*Superseded 2026-11-06: the repo records **161** migration files (0000 to 0160, last added 1 Nov), plus show files applied on 3 Nov through Lovable's database API, and 4 staged. See "The data layer" in `product/architecture.md`. (21 Oct note: 80 applied, read 16 Oct.) Superseded 2026-11-23: still 161 migration files, plus 47 files applied with the database tool, all live through 0175 (`db/applied.txt`).*
 
 | # | Adds |
 |---|---|
@@ -211,7 +278,7 @@ A lab run is scored on seven 0–2 marks plus ten ticks. A change may go live on
 
 ## Open items from the build
 
-*Partly superseded 2026-10-21: the current list, in priority order, is section 9 of the Phase 3 completion report (`docs/phase-3/build-reports/phase-3-completion.md` in the product repo), summarised in `product/architecture.md` under "The release path" and "Known open items".*
+*Partly superseded 2026-10-21: the current list, in priority order, is section 9 of the Phase 3 completion report (`docs/phase-3/build-reports/phase-3-completion.md` in the product repo), summarised in `product/architecture.md` under "The release path" and "Known open items". 2026-11-23: the current open items are under "Known open items" in `product/architecture.md` and "Not done, and why" in the product repo's `docs/build-7/HANDBACK.md`.*
 
 From the phase reports, newest first. None blocks the build; several block real testers or real gifts. Items that flip a switch in the app need the owner login (Jordan's); the decisions themselves belong to the partners.
 
@@ -240,4 +307,4 @@ Live list: `improvement-spec.md` §8.3 in the product repo.
 
 ## Security note
 
-`.env` is still committed to the product repo (checked 2026-10-02, and again 2026-11-06 at `6e0997d6`). It holds the Supabase project URL and **publishable** key only — designed to be public — plus two build switches, and no service-role key. Low risk, but `.env` should be in `.gitignore` so a secret never follows it in.
+`.env` is still committed to the product repo (checked 2026-10-02, 2026-11-06 at `6e0997d6`, and 2026-11-23 at `327d4a47`). It holds the Supabase project URL and **publishable** key only — designed to be public — plus two build switches, and no service-role key. Low risk, but `.env` should be in `.gitignore` so a secret never follows it in.
