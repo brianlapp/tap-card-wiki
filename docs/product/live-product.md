@@ -1,37 +1,40 @@
 # The Live Product (MVP)
 
 **Status:** Draft — snapshot of a moving target
-**Updated:** 2026-12-22
+**Updated:** 2026-12-23
 **Owner:** Brian Lapp
-**Method:** 2026-12-22 refresh: TL;DR and "Changed since 2026-12-16" read at `origin/main` = **`a9587d20`** (21 Dec), 144 commits after `3cc43257`: the merged pull requests, `db/applied.txt`, `release/switches.json`, `gh pr list`, and the live site's `/release.json` (22 Dec). **Not checked:** the live screens, server settings and the live database. 2026-12-16 second refresh: TL;DR and the 16 Dec lines of "Changed since 2026-12-14" read at `origin/main` = **`3cc43257`** (16 Dec), 54 commits after `b9f50ca4`: the release commit `1eaaa6c4` and the pull requests it closed (#217 to #219, #221 to #227), the 0214 to 0220 bundle and Lovable's migration copy, the Studio's pack choice and photo setting, and `gh pr list` (open, 16 Dec). **Not checked:** the live site, whether the Studio direction setting is on live, the live database itself, the Roadmap and Slack. First 2026-12-16 refresh: read at `origin/main` = **`b9f50ca4`** (15 Dec), 27 commits after `10e9fec5`: the seven merged pull requests (#204 to #207, #214 to #216), `src/uncard/redesign.ts`, `release/switches.json`, `db/applied.txt`, `docs/README.md`, `docs/redesign/REVIEW.md`, the Studio start page and homepage code, and `gh pr list` (open, 16 Dec). **Not re-checked:** the live site (its release tag was not read again), the live database, the Roadmap and Slack. 2026-12-14 refresh: TL;DR and "Changed since 2026-11-23" read at `origin/main` = **`10e9fec5`** (13 Dec), 411 commits after `327d4a47`: `docs/README.md`, `db/applied.txt`, `release/`, the route table, `gh pr list` (merged and open, 14 Dec), open pull request #184's record of live SQL, the Roadmap (UR-42, UR-62, UR-78) and Slack. The live site's release tag was read in a browser on 14 Dec; nothing else was checked live. The how, with sources, is in `product/architecture.md`. 2026-11-23 refresh: read at `327d4a47` (22 Nov). 2026-11-15 refresh: read at `e4867c71` (11 Nov) and Jordan's hand-off card (UR-32, 12 Nov). 2026-11-06 refresh: read at `6e0997d6` (3 Nov) and the Phase 3b branch. 2026-10-21 refresh: read at `84977d9` (19 Oct), the Phase 3 completion folder and report. The rest of the page is the original snapshot, read at `ffd1adc` (2 Oct): the five phase reports in `docs/review-2026-09-30/build-reports/`, `db/README.md`, `roadmap.md`, Oy's round-2 prompt and `src/uncard/catalogue/support.ts`. **Build status changes daily — for anything current, read the product repo (start with its `docs/README.md`), not this page.**
+**Method:** 2026-12-23 refresh: TL;DR and "Changed since 2026-12-22" read at `origin/main` = **`d563494f`** (23 Dec), 76 commits after `a9587d20`: the merged pull requests #248 to #253, `db/applied.txt`, `release/switches.json`, `gh pr list`, and the live site's `/release.json` (23 Dec). **Not checked:** the live screens, server settings and the live database. 2026-12-22 refresh: TL;DR and "Changed since 2026-12-16" read at `origin/main` = **`a9587d20`** (21 Dec), 144 commits after `3cc43257`: the merged pull requests, `db/applied.txt`, `release/switches.json`, `gh pr list`, and the live site's `/release.json` (22 Dec). **Not checked:** the live screens, server settings and the live database. 2026-12-16 second refresh: TL;DR and the 16 Dec lines of "Changed since 2026-12-14" read at `origin/main` = **`3cc43257`** (16 Dec), 54 commits after `b9f50ca4`: the release commit `1eaaa6c4` and the pull requests it closed (#217 to #219, #221 to #227), the 0214 to 0220 bundle and Lovable's migration copy, the Studio's pack choice and photo setting, and `gh pr list` (open, 16 Dec). **Not checked:** the live site, whether the Studio direction setting is on live, the live database itself, the Roadmap and Slack. First 2026-12-16 refresh: read at `origin/main` = **`b9f50ca4`** (15 Dec), 27 commits after `10e9fec5`: the seven merged pull requests (#204 to #207, #214 to #216), `src/uncard/redesign.ts`, `release/switches.json`, `db/applied.txt`, `docs/README.md`, `docs/redesign/REVIEW.md`, the Studio start page and homepage code, and `gh pr list` (open, 16 Dec). **Not re-checked:** the live site (its release tag was not read again), the live database, the Roadmap and Slack. 2026-12-14 refresh: TL;DR and "Changed since 2026-11-23" read at `origin/main` = **`10e9fec5`** (13 Dec), 411 commits after `327d4a47`: `docs/README.md`, `db/applied.txt`, `release/`, the route table, `gh pr list` (merged and open, 14 Dec), open pull request #184's record of live SQL, the Roadmap (UR-42, UR-62, UR-78) and Slack. The live site's release tag was read in a browser on 14 Dec; nothing else was checked live. The how, with sources, is in `product/architecture.md`. 2026-11-23 refresh: read at `327d4a47` (22 Nov). 2026-11-15 refresh: read at `e4867c71` (11 Nov) and Jordan's hand-off card (UR-32, 12 Nov). 2026-11-06 refresh: read at `6e0997d6` (3 Nov) and the Phase 3b branch. 2026-10-21 refresh: read at `84977d9` (19 Oct), the Phase 3 completion folder and report. The rest of the page is the original snapshot, read at `ffd1adc` (2 Oct): the five phase reports in `docs/review-2026-09-30/build-reports/`, `db/README.md`, `roadmap.md`, Oy's round-2 prompt and `src/uncard/catalogue/support.ts`. **Build status changes daily — for anything current, read the product repo (start with its `docs/README.md`), not this page.**
 
 ## TL;DR
 
-UNCARD is live at **uncard.app**, at commit `ea853621` of 19 Dec (its public release tag, read 22 Dec). So the 15 Dec redesign, the 16 Dec Studio release and the 19 Dec delivery work are published. No invitation had gone out on 14 Dec (the Roadmap; not re-read).
+UNCARD is live at **uncard.app**, at commit `d563494f` of 23 Dec, which is the same as `main` (its public release tag, read 23 Dec). So everything merged up to 23 Dec is published, including the 21 Dec fixes. No invitation had gone out on 14 Dec (the Roadmap; not re-read).
 
 **On the live site now:**
 
 - **One open chat to start**, with Quick questions as an option. Short replies, at most one question, and before a first build it asks only for what is missing. Directions (the writer offers an idea, the giver accepts or corrects it) run only if their server setting is on; not checked.
-- **The redesigned site and homepage**: new public pages, account page and phone Studio; Jamie's, Mum's and Steph's examples play from the homepage.
-- **Photos** from the + button, still images only. **A private first play** of the draft.
-- **Owner-approved lines** (19 Dec, #239): if a finished uncard stops on a line that cannot be traced to the giver, the owner can confirm that line and keep the uncard, without paying for another build. It has its own server setting; not checked.
-- **Safer sharing** (19 Dec): play, review and sharing always use the edition the maker confirmed, and a refused link is not handed out until it is checked again.
+- **Sign in first** (23 Dec, #252): signed out, Make one goes straight to sign-in, with the giver's words held beside the box and a way to erase them. One header, footer and "not found" screen on every page outside Admin.
+- **A broken scene no longer loses the uncard** (23 Dec, #252): if a simple middle scene cannot be built, the giver's own words become a letter; any other broken middle scene is left out, and the build receipt names it.
+- **A new share screen** (22 Dec, #248): a small cover beside the title and link; the QR code and link management each open from their own button.
+- **The redesigned site and homepage**, **photos** from the + button (still images only), **a private first play** of the draft, **owner-approved lines** and **safer sharing** (19 Dec), and the 21 Dec fixes: "No" in the chat no longer stops later word edits (#231), a quoted line no longer fails a build (#230), the examples' basket, band and moments that open at their top (#229, #246, #247), and connected apps can make a card again (#232).
 
-**On `main`, waiting for the next publish** (23 pull requests merged 21 Dec, `a9587d20`):
+**In Admin:** a **Growth section** for thank-you page campaigns (22 Dec, #248): Jordan writes, pictures, previews, publishes and stops a campaign shown after giving, and later sees what it led to. "Make another" and "Quiet tip" are the two kinds. **Switched off; no campaigns yet.**
 
-- Tapping "No" in the chat no longer stops later word edits (#231), and a change asked for during a build reaches the writer (#243).
-- A build that quotes a few of the giver's words no longer fails for it (#230). "Just make it" starts the first build, and an uncard that cannot open says so (#236).
-- The examples: a real basket and snack bag, songs played by a band (#229), and each moment opens at its top (#246, #247).
-- Connected apps can make a card again (#232). Sign-in emails can go through Customer.io, off until its key is set (#161).
+**Passes:** the partners give friends and family a Golden Pass with no end, by email in Admin, People. Pass holders do not pass one on (Jordan, 23 Dec): the friend-pass work of 22 Dec was taken out again (#253).
 
-**Built and off:** a guest start before sign-in, each new card choosing its own world, and all email. **The database** is live through 0186, and 0193 to 0223; 0187 to 0192 are not live. **The gifts Worker** still runs 1 Nov code, so cards open on uncard.app.
+**Built and off:** a guest start before sign-in, each new card choosing its own world, all email, and the campaigns. **The database** is live through 0187, 0193 to 0223, and 0228; 0188 to 0192 and 0229 are not live. **The gifts Worker** still runs 1 Nov code, so cards open on uncard.app.
 
-Open: 27 pull requests (22 Dec), 17 from Brian's side and 10 from Jordan's. How it all fits together: `product/architecture.md`.
+Open: 28 pull requests (23 Dec), 16 from Brian's side and 12 from Jordan's. How it all fits together: `product/architecture.md`.
+
+## Changed since 2026-12-22
+
+- **22 Dec** (Jordan's Claude): the Growth section in Admin, with campaigns off, and the new share screen and Admin menu (#248). SQL 0228 applied live.
+- **23 Dec** (Jordan's Claude): friend passes joined with Growth (#249, Brian's Claude's #142) and SQL 0187 applied live, then pass giving taken out on Jordan's call (#253). The audit's code fixes (#252); its SQL 0229 is not applied.
+- **23 Dec:** published at `d563494f`.
 
 ## Changed since 2026-12-16
 
 - **19 Dec** (Jordan's builder): owner-approved lines, the first note kept through sign-in, and sharing tied to the confirmed edition (#239 to #242). SQL 0221 to 0223 applied live by Lovable. Published at `ea853621`.
-- **21 Dec** (Brian's Claude): 23 pull requests merged, listed in `product/architecture.md`. No SQL. Not published yet.
+- **21 Dec** (Brian's Claude): 23 pull requests merged, listed in `product/architecture.md`. No SQL. Published with the 23 Dec release.
 
 ## Changed since 2026-12-14
 
