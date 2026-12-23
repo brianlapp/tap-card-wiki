@@ -16,9 +16,9 @@ The working mockup — the line of truth — is outside `docs/`: `examples/uncar
 | Doc | Summary | Status | Updated |
 |---|---|---|---|
 | `product/scope.md` | What Tapcard is, tech stack, constraints, team, phases (partly superseded — see its update note) | Draft | 2026-10-06 |
-| `product/live-product.md` | What's live at uncard.app (published at `ea853621`, 19 Dec), what is merged and waits for the next publish, what changed since; older snapshots kept below as history | Draft | 2026-12-22 |
-| `product/architecture.md` | How the system fits together at `main` `a9587d20` (21 Dec): what changed since 16 Dec, the Workers, the models, live SQL, the switch register, how a change reaches the live site, open pull requests, where builders work | Draft | 2026-12-22 |
-| `product/repos.md` | The four repos (two Lovable-synced app repos, the wiki, the brain): what each holds, who can push (checked 2026-12-22), which repo for which job, who builds on which branches | Draft | 2026-12-22 |
+| `product/live-product.md` | What's live at uncard.app (published at `d563494f`, 23 Dec, the same as `main`), the Growth section, passes, what changed since; older snapshots kept below as history | Draft | 2026-12-23 |
+| `product/architecture.md` | How the system fits together at `main` `d563494f` (23 Dec): what changed since 22 Dec, the Workers, the models, live SQL, the switch register, how a change reaches the live site, open pull requests, where builders work | Draft | 2026-12-23 |
+| `product/repos.md` | The four repos (two Lovable-synced app repos, the wiki, the brain): what each holds, who can push (checked 2026-12-22), which repo for which job, who builds on which branches | Draft | 2026-12-23 |
 | `product/roadmap-app.md` | The partners' Roadmap app at build.uncard.app: how work moves through it, roles, the three doors, how to connect an assistant, what merged on 21 Dec, live status | Draft | 2026-12-22 |
 | `product/experience.md` | Nine-beat arc, giver's five steps, Studio, sharing controls, hosting and keepsake | Draft | 2026-09-30 |
 | `product/user-stories.md` | Stories for the first end-to-end slice | Not written | — |
